@@ -4,23 +4,21 @@
   "description": "Precompile your JSX HTML components from static HTML templates using CSS selectors transformations (in the same way that enlive templates work).",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node test/check.js"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/kbrw/babel-plugin-transform-jsxz"
   },
   "dependencies": {
-    "babel-traverse": "^6.20.0",
-    "babel-types": "^6.20.0",
-    "babel-plugin-syntax-jsx": "^6.18.0",
-    "css-select": "~1.2.0",
+    "@babel/plugin-syntax-jsx": "^7.29.7",
+    "css-select": "^5.2.2",
     "deepcopy": "~0.6.0",
-    "htmlparser2": "~3.9.0"
+    "htmlparser2": "^10.1.0"
   },
   "devDependencies": {
-    "babel-core": "^6.20.0",
-    "babel-plugin-transform-react-jsx": "^6.8.0"
+    "@babel/core": "^7.29.13",
+    "@babel/plugin-transform-react-jsx": "^7.29.7"
   },
   "keywords": [
     "jsx",
@@ -37,5 +35,8 @@
   "bugs": {
     "url": "https://github.com/kbrw/babel-plugin-transform-jsxz/issues"
   },
-  "homepage": "https://github.com/kbrw/babel-plugin-transform-jsxz"
+  "homepage": "https://github.com/kbrw/babel-plugin-transform-jsxz",
+  "peerDependencies": {
+    "@babel/core": "^7.0.0"
+  }
 }

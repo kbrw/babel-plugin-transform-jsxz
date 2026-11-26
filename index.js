@@ -2,8 +2,9 @@ var htmlParser = require("htmlparser2"),
     cssSelector = require("css-select"),
     fs = require("fs"),
     deepcopy = require("deepcopy"),
-    traverse = require('babel-traverse').default,
-    t = require("babel-types"),
+    babel = require("@babel/core"),
+    traverse = babel.traverse,
+    t = babel.types,
     path = require("path")
 
 function error(msg,node, path){
@@ -140,7 +141,9 @@ function parseDom(jsxZ,callback){
         if (!dom) error("selector "+jsxZ.rootSelector+" does not match any node in "+ jsxZ.htmlPath,jsxZ.selNode)
       }
       callback(dom)
-    }))
+    }),
+    // JSX decodes the entities itself: keep them as written, as htmlparser2 3 did by default
+    {decodeEntities: false})
   parser.write(jsxZ.htmlFile)
   parser.done()
 }
@@ -283,7 +286,7 @@ function domToAst(dom,tagIndex){
 function searchTransfosByTagIndex(jsxZ,rootdom){
   var map = {}
   jsxZ.transfos.map(function(transfo){
-    var matchingNodes = transfo.selector && cssSelector(transfo.selector,rootdom) || [rootdom]
+    var matchingNodes = transfo.selector && cssSelector.selectAll(transfo.selector,rootdom) || [rootdom]
     if (matchingNodes.length == 0){
       error("Transfo "+transfo.selector+" does not match anything in "+jsxZ.htmlPath,transfo.selNode)
       return []
@@ -464,7 +467,7 @@ function domAstZTransfo(jsxzPath,jsxZ,dom){
 
 module.exports.default = function() {
   return {
-    inherits: require("babel-plugin-syntax-jsx"),
+    inherits: require("@babel/plugin-syntax-jsx").default,
     pre(state) { this.currentTagIndex = 0 },
     visitor: {
       Program(path,state){
