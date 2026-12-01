@@ -14,11 +14,11 @@
 
 var plugins
 if(process.argv[2] == "jsx"){
-  plugins = [[require("../index.js").default,{templatesDir: "."}],"transform-react-jsx"]
+  plugins = [[require("../index.js").default,{templatesDir: "."}],"@babel/plugin-transform-react-jsx"]
 }else{
   plugins = [[require("../index.js").default,{templatesDir: "."}]]
 }
-var transformFile = require('babel-core').transformFile
+var transformFile = require('@babel/core').transformFile
 
 transformFile("test.jsxz",{
   plugins: plugins
