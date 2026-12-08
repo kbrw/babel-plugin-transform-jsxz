@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking**: the plugin now needs Babel 7 and takes `@babel/core` as a peer dependency. It used the
+  Babel 6 packages `babel-traverse`, `babel-types` and `babel-plugin-syntax-jsx`: `babel-traverse` 6 has a
+  critical advisory (GHSA-67hx-6x53-jw92, arbitrary code execution when compiling crafted code) that is
+  only fixed in `@babel/traverse` 7. The plugin now uses the `traverse` and `types` of the `@babel/core`
+  it runs in, and `@babel/plugin-syntax-jsx`.
+- Update `css-select` to 5 and `htmlparser2` to 10. `css-select` 1 came with a `nth-check` that has a
+  high advisory (GHSA-rp65-9cf3-cjxr).
+- The generated code is unchanged, apart from comments placed inside the children of a `Z` element,
+  which are no longer copied.
+
+### Added
+
+- `npm test` compiles `test/test.jsxz` and compares it with `test/expected.jsx`.
+
 ## [1.2.1] 2023-06-29
 
 ### Fixed
